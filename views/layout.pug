@@ -1,0 +1,75 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title= title || 'Gunbound Clone'
+    link(href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css", rel="stylesheet")
+    link(rel="stylesheet", href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap")
+    link(rel="stylesheet", href="/css/style.css")
+    script(src="/socket.io/socket.io.js")
+
+  body.bg-light(style="font-family: 'Roboto', sans-serif;")
+    nav.navbar.navbar-expand-lg.navbar-dark.bg-dark.shadow-sm
+      .container
+        a.navbar-brand(href='/')
+          strong Gunbound
+        button.navbar-toggler(type='button', data-bs-toggle='collapse', data-bs-target='#navbarNav', aria-controls='navbarNav', aria-expanded='false', aria-label='Toggle navigation')
+          span.navbar-toggler-icon
+        #navbarNav.collapse.navbar-collapse
+          ul.navbar-nav.ms-auto
+            li.nav-item
+              a.nav-link(href='/') Sảnh Chờ
+            li.nav-item.d-none#profile-link
+              a.nav-link(href='/profile') Trang Cá Nhân
+            li.nav-item#auth-links
+              a.nav-link(href='/auth/login') Đăng Nhập
+              a.nav-link(href='/auth/register') Đăng Ký
+            li.nav-item.d-none#logout-link
+              button#logout-btn.btn.btn-outline-danger.btn-sm.ms-2 Đăng Xuất
+
+    .toast-container.position-fixed.top-0.end-0.p-3
+      #appToast.toast(role='alert', aria-live='assertive', aria-atomic='true')
+        .toast-header
+          strong.me-auto Thông Báo
+          button(type='button', class='btn-close', data-bs-dismiss='toast', aria-label='Close')
+        .toast-body
+
+    main.container.my-4
+      block content
+
+    script(src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js")
+    script.
+      document.addEventListener('DOMContentLoaded', () => {
+        const token = localStorage.getItem('authToken');
+        const profileLink = document.getElementById('profile-link');
+        const authLinks = document.getElementById('auth-links');
+        const logoutLink = document.getElementById('logout-link');
+        const logoutBtn = document.getElementById('logout-btn');
+
+        if (token) {
+          profileLink.classList.remove('d-none');
+          authLinks.classList.add('d-none');
+          logoutLink.classList.remove('d-none');
+        } else {
+          profileLink.classList.add('d-none');
+          authLinks.classList.remove('d-none');
+          logoutLink.classList.add('d-none');
+        }
+
+        logoutBtn.addEventListener('click', () => {
+          localStorage.removeItem('authToken');
+          window.location.href = '/auth/login';
+        });
+
+        window.showToast = (message, isError = false) => {
+          const toastEl = document.getElementById('appToast');
+          const toastBody = toastEl.querySelector('.toast-body');
+          toastBody.textContent = message;
+          toastEl.classList.toggle('bg-danger', isError);
+          toastEl.classList.toggle('bg-success', !isError);
+          toastBody.classList.toggle('text-white', isError);
+          const toast = new bootstrap.Toast(toastEl);
+          toast.show();
+        };
+      });

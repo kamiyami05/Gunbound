@@ -1,0 +1,45 @@
+extends layout
+
+block content
+  .container.mt-4
+    .row.g-4
+      .col-lg-4
+        .card.h-100
+          .card-body
+            h4.card-title Thông Tin Cá Nhân
+            hr
+            form#profile-form
+              .mb-3
+                label.form-label(for='nickname') Nickname
+                input.form-control#nickname(type='text', disabled, style="background-color: #e9ecef;")
+              .mb-3
+                label.form-label(for='fullName') Tên đầy đủ
+                input.form-control#fullName(type='text', readonly)
+              .mb-3
+                label.form-label(for='phoneNumber') Số điện thoại
+                input.form-control#phoneNumber(type='text', readonly)
+              
+              .d-grid.gap-2
+                button.btn.btn-secondary#edit-btn(type='button') Chỉnh Sửa
+                button.btn.btn-primary.d-none#save-btn(type='submit') Lưu Thay Đổi
+                p#profile-message.text-success.mt-2
+
+      .col-lg-8
+        .card.h-100
+          .card-body
+            h4.card-title Lịch Sử Đấu
+            hr
+            .table-responsive
+              table.table.table-striped.table-hover#history-table
+                thead
+                  tr
+                    th Đối thủ
+                    th Thể loại
+                    th Kết quả
+                    th Thời gian
+                tbody
+                  tr
+                    td.text-center(colspan='4') Đang tải...
+            .d-flex.justify-content-center.mt-3#pagination
+
+  script(src='/js/profile.js')

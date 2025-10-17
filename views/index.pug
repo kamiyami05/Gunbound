@@ -1,0 +1,53 @@
+extends layout
+
+block content
+  #room-section.lobby-container
+    .card.mb-4
+      .card-body
+        h4.card-title Xin chào, 
+          span#player-nickname (Guest)
+        p.card-text Chọn chế độ chơi hoặc tham gia một phòng chờ bên dưới.
+        .d-flex.gap-2
+          button#mode-pve-btn.btn.btn-primary(disabled) Bắn với BOT (PvE)
+          button#mode-pvp-btn.btn.btn-outline-primary(disabled) Tạo Phòng Chờ (PvP)
+
+    .card
+      .card-body
+        h5.mb-3 Danh sách Vòng Chiến
+        #room-list-container
+          table.table.table-hover#room-table
+            thead
+              tr
+                th Tên Phòng
+                th Người Tạo
+                th Trạng Thái
+                th Thao Tác
+            tbody
+  #game-screen(style="display:none;")
+    .card.position-relative
+      #turn-announcement.turn-announcement
+
+      button#leave-match-btn.btn.btn-danger.btn-sm Thoát
+      .card-body
+        #ui-panel.d-flex.justify-content-between.align-items-center.mb-3
+          .player-stats.text-center
+            span.nickname.d-block.fw-bold P1: (Loading)
+            span.health HP: 100
+          .turn-info.text-center
+            span.fw-bold Lượt còn:
+            span.timer.d-block.fs-4 20s
+          .player-stats.text-center
+            span.nickname.d-block.fw-bold P2: (Loading)
+            span.health HP: 100
+        
+        #arena
+          .tank#tank1
+            .gun#gun1
+            .body
+          .tank#tank2
+            .gun#gun2
+            .body
+      
+      #power-bar-container.power-bar-container
+        #power-bar.power-bar
+  script(src='/js/client.js')

@@ -1,0 +1,21 @@
+extends ../layout
+
+block content
+  .container.auth-container
+    .card.auth-card
+      .card-body.p-4.p-lg-5
+        h3.card-title.text-center.mb-4 Đăng Nhập
+        form#login-form
+          .mb-3
+            label.form-label(for='nickname') Nickname
+            input.form-control(type='text', id='nickname', name='nickname', required)
+          .mb-3
+            label.form-label(for='password') Mật khẩu
+            input.form-control(type='password', id='password', name='password', required)
+          p.text-danger.message-area#message-area.text-center.mb-3
+          button.btn.btn-primary.w-100.btn-lg(type='submit') Đăng Nhập
+          .mt-3.text-center
+            small Chưa có tài khoản? 
+            a(href='/auth/register') Đăng ký ngay
+  
+  script(src='/js/auth.js')
